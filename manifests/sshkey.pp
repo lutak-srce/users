@@ -18,7 +18,7 @@ define users::sshkey (
   # split single key into array
   $key_array = split($name, ' ')
 
-  if $key_array[0] in [ 'ssh-dss', 'ssh-rsa', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'ssh-ed25519' ] {
+  if $key_array[0] in [ 'ssh-dss', 'ssh-rsa', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'ssh-ed25519', 'ssh-mldsa44-ed25519' ] {
 
     ssh_authorized_key { $key_array[2] :
       ensure  => $ensure,
@@ -28,7 +28,7 @@ define users::sshkey (
       require => [ User[$user], File["${home_folder}/.ssh"], ],
     }
 
-  } elsif $key_array[1] in [ 'ssh-dss', 'ssh-rsa', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'ssh-ed25519' ] {
+  } elsif $key_array[1] in [ 'ssh-dss', 'ssh-rsa', 'ecdsa-sha2-nistp256', 'ecdsa-sha2-nistp384', 'ecdsa-sha2-nistp521', 'ssh-ed25519', 'ssh-mldsa44-ed25519' ] {
 
     ssh_authorized_key { $key_array[3] :
       ensure  => $ensure,
@@ -41,7 +41,7 @@ define users::sshkey (
 
   } else {
 
-    fail("SSH key ${name} is not properly formatted. Valid SSH key types are ssh-dss, ssh-rsa, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521 and ssh-ed25519.")
+    fail("SSH key ${name} is not properly formatted. Valid SSH key types are ssh-dss, ssh-rsa, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521, ssh-ed25519 and ssh-mldsa44-ed25519.")
 
   }
 }
